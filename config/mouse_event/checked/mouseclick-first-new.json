@@ -1,0 +1,229 @@
+{
+    "schemaVersion": 1,
+    "completedClicks": 1,
+    "pointerCount": 2,
+    "timeline": [
+        {
+            "offset": 0,
+            "type": "mousemove",
+            "pageX": 289,
+            "pageY": 402,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": true,
+            "detail": 0
+        },
+        {
+            "offset": 12,
+            "type": "mousemove",
+            "pageX": 289,
+            "pageY": 402,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": true,
+            "detail": 0
+        },
+        {
+            "offset": 19,
+            "type": "mousemove",
+            "pageX": 290,
+            "pageY": 402,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": true,
+            "detail": 0
+        },
+        {
+            "offset": 26,
+            "type": "mousemove",
+            "pageX": 290,
+            "pageY": 402,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": true,
+            "detail": 0
+        },
+        {
+            "offset": 89,
+            "type": "mousemove",
+            "pageX": 290,
+            "pageY": 402,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": true,
+            "detail": 0
+        },
+        {
+            "offset": 109,
+            "type": "mousemove",
+            "pageX": 290,
+            "pageY": 402,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": true,
+            "detail": 0
+        },
+        {
+            "offset": 121,
+            "type": "mousemove",
+            "pageX": 291,
+            "pageY": 402,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": true,
+            "detail": 0
+        },
+        {
+            "offset": 130,
+            "type": "mousemove",
+            "pageX": 291,
+            "pageY": 401,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": true,
+            "detail": 0
+        },
+        {
+            "offset": 644,
+            "type": "pointerdown",
+            "pageX": 291,
+            "pageY": 401,
+            "button": 0,
+            "buttons": 1,
+            "isTrusted": true,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "isPrimary": true,
+            "pressure": 0.5,
+            "width": 1,
+            "height": 1
+        },
+        {
+            "offset": 644,
+            "type": "mousedown",
+            "pageX": 291,
+            "pageY": 401,
+            "button": 0,
+            "buttons": 1,
+            "isTrusted": true,
+            "detail": 1
+        },
+        {
+            "offset": 802,
+            "type": "pointerup",
+            "pageX": 291,
+            "pageY": 401,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": true,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "isPrimary": true,
+            "pressure": 0,
+            "width": 1,
+            "height": 1
+        },
+        {
+            "offset": 802,
+            "type": "mouseup",
+            "pageX": 291,
+            "pageY": 401,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": true,
+            "detail": 1
+        },
+        {
+            "offset": 802,
+            "type": "click",
+            "pageX": 291,
+            "pageY": 401,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": true,
+            "detail": 1
+        }
+    ],
+    "mouseEvents": [
+        [
+            0,
+            "mousemove",
+            289,
+            402
+        ],
+        [
+            12,
+            "mousemove",
+            289,
+            402
+        ],
+        [
+            19,
+            "mousemove",
+            290,
+            402
+        ],
+        [
+            26,
+            "mousemove",
+            290,
+            402
+        ],
+        [
+            89,
+            "mousemove",
+            290,
+            402
+        ],
+        [
+            109,
+            "mousemove",
+            290,
+            402
+        ],
+        [
+            121,
+            "mousemove",
+            291,
+            402
+        ],
+        [
+            130,
+            "mousemove",
+            291,
+            401
+        ],
+        [
+            644,
+            "mousedown",
+            291,
+            401
+        ],
+        [
+            802,
+            "mouseup",
+            291,
+            401
+        ],
+        [
+            802,
+            "click",
+            291,
+            401
+        ]
+    ],
+    "pointerEvents": [
+        [
+            644,
+            "pointerdown",
+            291,
+            401
+        ],
+        [
+            802,
+            "pointerup",
+            291,
+            401
+        ]
+    ]
+}
