@@ -4,8 +4,10 @@ version = "0.1.0"
 description = "Add your description here"
 requires-python = ">=3.14"
 dependencies = [
+    "fastapi>=0.165.0",
     "lxml>=6.2.0",
     "requests>=2.34.2",
     "requests-go>=1.1.0",
     "sympy>=1.14.0",
+    "uvicorn[standard]>=0.55.0",
 ]
