@@ -1,77 +1,77 @@
 {
-  "ver": "EM/zEK8T1F4/fLqzhcWY5w0cbUd2J00zX2R0WCUzIZ4=",
+  "ver": "kHBIAnMYWfIBGBRnSUQFnu7GhpTPUx6eiviavxPgipk=",
   "fpt": ";-1;dis;,7;true;true;true;-480;true;24;24;true;false;-1",
   "fpc": "4542",
-  "ajr": "MjA5Mzk4|29914",
+  "ajr": "e1fb51c77727af1939e6be2fec045e8f3d62a53f874576954c420ca071c92379",
   "din": [
     {
-      "ash": 1410
+      "adp": "cpen:0,i1:0,dm:0,cwen:0,non:1,opc:0,fc:0,sc:0,wrc:1,isc:0,vib:1,bat:1,x11:0,x12:1"
     },
     {
       "tsd": 0
     },
     {
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+    },
+    {
+      "nap": "Gecko"
+    },
+    {
+      "ash": 1410
+    },
+    {
+      "dau": 0
+    },
+    {
+      "swi": 2560
+    },
+    {
+      "xag": 12147
+    },
+    {
       "pha": 0
     },
     {
+      "wiw": 2504
+    },
+    {
+      "hal": 898271835870.5
+    },
+    {
       "wih": 1329
+    },
+    {
+      "wdr": 0
+    },
+    {
+      "hz1": 442035
+    },
+    {
+      "she": 1440
+    },
+    {
+      "ucs": "8759"
+    },
+    {
+      "nps": "20030107"
+    },
+    {
+      "wow": 2560
+    },
+    {
+      "ran": "0.510297906255"
+    },
+    {
+      "nal": "zh-CN"
+    },
+    {
+      "asw": 2560
     },
     {
       "ibr": 0
     },
     {
       "npl": 5
-    },
-    {
-      "wiw": 2504
-    },
-    {
-      "hal": 897974507908.5
-    },
-    {
-      "xag": 12147
-    },
-    {
-      "wow": 2560
-    },
-    {
-      "ran": "0.247857976123"
-    },
-    {
-      "swi": 2560
-    },
-    {
-      "nps": "20030107"
-    },
-    {
-      "adp": "cpen:0,i1:0,dm:0,cwen:0,non:1,opc:0,fc:0,sc:0,wrc:1,isc:0,vib:1,bat:1,x11:0,x12:1"
-    },
-    {
-      "nal": "zh-CN"
-    },
-    {
-      "nap": "Gecko"
-    },
-    {
-      "ucs": "3200"
-    },
-    {
-      "dau": 0
-    },
-    {
-      "hz1": 441888
-    },
-    {
-      "she": 1440
-    },
-    {
-      "ua": "Mozilla/5.0 ... Chrome/145.0.0.0 Safari/537.36"
-    },
-    {
-      "asw": 2560
-    },
-    {
-      "wdr": 0
     }
   ],
   "eem": "do_en,dm_en,t_en",
@@ -83,7 +83,7 @@
   "dme": "",
   "mev": "",
   "doe": "",
-  "pur": "https://event.thaiticketmajor.com/user/signin.php?redir=%2Findex.html",
+  "pur": "https://event.thaiticketmajor.com/user/signin.php?redir=/index.html",
   "pev": "",
   "mst": [
     {
@@ -108,19 +108,19 @@
       "tovl": 0
     },
     {
-      "delt": 7
+      "delt": 8
     },
     {
       "it": 0
     },
     {
-      "sts": 1795949015817
+      "sts": 1796543671741
     },
     {
       "fct": 1
     },
     {
-      "dd2": 19212
+      "dd2": 19218
     },
     {
       "kc": 0
@@ -138,7 +138,7 @@
       "tc": 0
     },
     {
-      "ssts": 8
+      "ssts": 10
     },
     {
       "tst": 0
@@ -156,10 +156,10 @@
       "jsrf": "PiZtE"
     },
     {
-      "jsrf1": 86863
+      "jsrf1": 45441
     },
     {
-      "jsrf2": 87
+      "jsrf2": 39
     },
     {
       "signals": "0"
@@ -171,7 +171,7 @@
       "hea": ""
     },
     {
-      "dvc": "a3jlilfla3ikdfa2d2fq,8,c+i+h+k+b+j+g+f+l+e+"
+      "dvc": "a3kmjifdjk3kfmolf7p1,8,h+b+e+a+i+l+d+g+f+j+c+k+"
     },
     {
       "srd": "0"
@@ -188,7 +188,7 @@
   "oev": "",
   "if": "",
   "pus": 0,
-  "ffl": "GOV5rNhSXVJcVLL3",
+  "ffl": "uGN9SGcXQXr82k3NEk",
   "sww": {
     "s024": -1
   },

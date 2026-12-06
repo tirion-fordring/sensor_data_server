@@ -875,20 +875,20 @@ class Akamai:
         print(response.status_code)
         print(response.text)
         self.update_cookies(response)
-        if response.status_code == 428:
-            self.sec_cpt(response)
-
-            response = requests_go.post(
-                url,
-                headers=headers,
-                cookies=self.cookies,
-                data=params,
-                tls_config=self.tls,
-            )
-
-            print(response.status_code)
-            print(response.text)
-            self.update_cookies(response)
+        # if response.status_code == 428:
+        #     self.sec_cpt(response)
+        #
+        #     response = requests_go.post(
+        #         url,
+        #         headers=headers,
+        #         cookies=self.cookies,
+        #         data=params,
+        #         tls_config=self.tls,
+        #     )
+        #
+        #     print(response.status_code)
+        #     print(response.text)
+        #     self.update_cookies(response)
 
         return response
 
