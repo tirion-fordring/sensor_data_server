@@ -141,8 +141,38 @@ function loadReplayTimeline(fileName) {
     });
 }
 
-const first = loadReplayTimeline('mouseclick-first-new.json');
-const full = loadReplayTimeline('mouseclick-full-new.json');
+function loadReplayTimelineFromCode(trace) {
+    if (!trace || !Array.isArray(trace.timeline)) {
+        throw new TypeError(`json缺少 timeline`);
+    }
+    return trace.timeline.map((event, index) => {
+        if (
+            !event
+            || !Number.isFinite(event.offset)
+            || !REPLAY_TYPES.has(event.type)
+            || !Number.isFinite(event.pageX)
+            || !Number.isFinite(event.pageY)
+        ) {
+            throw new TypeError(`json 的 timeline[${index}] 无效`);
+        }
+        // 防止后续代码修改原始解析结果。
+        return {...event};
+    });
+}
+
+// 生成轨迹失败再读取轨迹
+let first, full;
+
+let g_first = first鼠标轨迹;
+let g_full = full鼠标轨迹;
+
+if (g_first === null || g_full === null) {
+    first = loadReplayTimeline('mouseclick-first-new.json');
+    full = loadReplayTimeline('mouseclick-full-new.json');
+} else {
+    first = loadReplayTimelineFromCode(g_first)
+    full = loadReplayTimelineFromCode(g_full)
+}
 if (
     JSON.stringify(first)
     !== JSON.stringify(full.slice(0, first.length))

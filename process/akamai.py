@@ -2,13 +2,15 @@ import os
 import time
 from requests.cookies import RequestsCookieJar
 from urllib.parse import urldefrag, urlsplit
-
+from middleware.mq import MouseTraceQueue
 from sympy.strategies.core import switch
 
 from process.sensor_bridge import (
     NodeSensorBridge, BridgeError, cookie_records,
     records_to_jar, update_cookie_jar, response_message,
 )
+
+from process.generate_mouse_trace import generate_trace
 import requests_go
 from requests_go.tls_config import TLSConfig
 from lxml import etree
@@ -18,6 +20,16 @@ from pathlib import Path
 
 import json
 import re
+
+NODE = "/Users/mitty/.nvm/versions/node/v17.9.1/bin/node"
+TRACE_NODE = "/Users/mitty/.nvm/versions/node/v24.22.1/bin/node"
+
+GENERATOR = (
+    "/Users/mitty/workplace/PyCharmMiscProject/"
+    "sensor_data_server/config/mouse_trace_generate/mousemove_new.js"
+)
+
+NODE_MODULES = "/Users/mitty/workplace/Frontend/sensor/node_modules"
 
 TMP_JS_PATH = Path(__file__).resolve().with_name("tmp.js")
 SOURCE_CODE_DIR = Path('/Users/mitty/workplace/Frontend/sensor/sensor_data/source_code')
@@ -369,8 +381,8 @@ class Akamai:
             result = client.run(exchange)
             # 第四次响应以及尾部 JS 写入后的最终状态，用于后续请求。
             self.cookies = records_to_jar(result['cookies'])
-    def __init__(self):
-
+    def __init__(self, queue: MouseTraceQueue):
+        self.queue = queue
         self.tls = requests_go.tls_config.to_tls_config(tc)
         self.tls.pseudo_header_order = [
             ":method",
@@ -636,11 +648,34 @@ class Akamai:
 
     def init_js(self, js_code):
         template = Path('/Users/mitty/workplace/PyCharmMiscProject/sensor_data_server/config/js/temp_click.js').read_text(encoding='utf-8')
+        # 生成轨迹
+        # first, full = generate_trace(node=TRACE_NODE,node_modules=NODE_MODULES,generate=GENERATOR)
+        # if first == '' or full == '':
+        #     first, full = 'null', 'null'
+
+        # 改用mq
+        queue = self.queue
+        item = queue.get()
+
+        if item is None:
+            first = "null"
+            full = "null"
+            print("轨迹队列为空")
+        else:
+            delivery_tag, trace = item
+            first = trace["first"]
+            full = trace["full"]
+            # 成功后删除这条轨迹
+            queue.ack(delivery_tag)
+
+        print(f"鼠标轨迹生成完毕：\nfirst:{first}\nfull:{full}\n")
         js = (template
               .replace('占位符source', json.dumps(self.source, ensure_ascii=False))
               .replace('占位符js_code', js_code)
               .replace('占位符href', self.href)
-              .replace('占位符js_file_url', self.verify_url))
+              .replace('占位符js_file_url', self.verify_url)
+              .replace('first鼠标轨迹', first)
+              .replace('full鼠标轨迹', full))
         TMP_JS_PATH.write_text(js, encoding='utf-8')
 
     def get_sensor_data(self):
@@ -653,7 +688,7 @@ class Akamai:
         })
         result = subprocess.run(
             [
-                "/Users/mitty/.nvm/versions/node/v17.9.1/bin/node",
+                NODE,
                 "--no-warnings",
                 str(TMP_JS_PATH),
             ],
@@ -690,159 +725,159 @@ class Akamai:
         # 请求体沿用单条 JSON，选取本次最后生成的一条。
         return entries[-1][1]
 
-    def sec_cpt(self, response):
-        key = "e4a0d468-c148-47bc-b975-eaf19aa79e73"
-
-        # 1. 从 428 响应提取 challenge
-        response_headers = {
-            str(name).lower(): value
-            for name, value in response.headers.items()
-        }
-
-        challenge = response_headers.get("sec-cpt-challenge")
-
-        if not challenge:
-            for name, value in response_headers.items():
-                if (
-                        name == "x-akamai-sitekey"
-                        or (
-                        name.startswith("sec-cpt")
-                        and ("challenge" in name or name == "sec-cpt")
-                )
-                ):
-                    challenge = value
-                    break
-
-        try:
-            response_json = response.json()
-        except (TypeError, ValueError):
-            response_json = None
-
-        if not challenge and isinstance(response_json, dict):
-            for field in (
-                    "challenge",
-                    "sec_cpt_challenge",
-                    "sec-cpt-challenge",
-            ):
-                value = response_json.get(field)
-                if isinstance(value, str) and value.strip():
-                    challenge = value.strip()
-                    break
-
-        # 部分站点将整个 JSON/文本作为 challenge payload 返回
-        if not challenge:
-            challenge = str(getattr(response, "text", "")).strip()
-
-        if not challenge:
-            raise RuntimeError("428 响应中没有 SecCPT challenge")
-
-        target_url = (
-                getattr(response, "url", None)
-                or "https://event.thaiticketmajor.com/inc/check_user_signin.php"
-        )
-
-        api_headers = {
-            "Content-Type": "application/json",
-            "X-API-Key": key,
-        }
-
-        # 2. 提交 MeshPrivacy 任务
-        submit_response = requests.post(
-            "https://api.meshprivacy.com/v1/tasks/submit",
-            headers=api_headers,
-            json={
-                "service": "sec_cpt",
-                "challenge": challenge,
-                "url": target_url,
-                "user_agent": USER_AGENT,
-            },
-            timeout=30,
-        )
-
-        if not 200 <= submit_response.status_code < 300:
-            raise RuntimeError(
-                f"MeshPrivacy 提交失败："
-                f"HTTP {submit_response.status_code} "
-                f"{submit_response.text[:300]}"
-            )
-
-        submit_result = submit_response.json()
-        task_id = submit_result.get("task_id")
-
-        if not task_id:
-            raise RuntimeError(
-                f"MeshPrivacy 响应缺少 task_id：{submit_result}"
-            )
-
-        # 3. 轮询任务结果
-        deadline = time.monotonic() + 120
-
-        while True:
-            result_response = requests.get(
-                f"https://api.meshprivacy.com/v1/tasks/result/{task_id}",
-                headers={"X-API-Key": key},
-                timeout=30,
-            )
-
-            if not 200 <= result_response.status_code < 300:
-                raise RuntimeError(
-                    f"MeshPrivacy 查询失败："
-                    f"HTTP {result_response.status_code} "
-                    f"{result_response.text[:300]}"
-                )
-
-            result = result_response.json()
-            status = str(result.get("status", "")).lower()
-
-            if result.get("cookies") or result.get("sec_cpt_token"):
-                break
-
-            if status in {
-                "failed",
-                "error",
-                "cancelled",
-                "canceled",
-                "expired",
-            }:
-                message = (
-                        result.get("error")
-                        or result.get("message")
-                        or status
-                )
-                raise RuntimeError(
-                    f"MeshPrivacy SecCPT 任务失败：{message}"
-                )
-
-            if time.monotonic() >= deadline:
-                raise TimeoutError("MeshPrivacy SecCPT 任务超时")
-
-            time.sleep(1)
-
-        # 4. 将返回的 cookies 合并进当前会话
-        domain = urlsplit(target_url).hostname
-        returned_cookies = result.get("cookies") or {}
-
-        if isinstance(returned_cookies, dict):
-            for name, value in returned_cookies.items():
-                if value is not None:
-                    self.cookies.set(
-                        str(name),
-                        str(value),
-                        domain=domain,
-                        path="/",
-                    )
-
-        # 有些结果只返回 token
-        token = result.get("sec_cpt_token")
-        if token and "sec_cpt" not in returned_cookies:
-            self.cookies.set(
-                "sec_cpt",
-                str(token),
-                domain=domain,
-                path="/",
-            )
-
-        return result
+    # def sec_cpt(self, response):
+    #     key = "e4a0d468-c148-47bc-b975-eaf19aa79e73"
+    #
+    #     # 1. 从 428 响应提取 challenge
+    #     response_headers = {
+    #         str(name).lower(): value
+    #         for name, value in response.headers.items()
+    #     }
+    #
+    #     challenge = response_headers.get("sec-cpt-challenge")
+    #
+    #     if not challenge:
+    #         for name, value in response_headers.items():
+    #             if (
+    #                     name == "x-akamai-sitekey"
+    #                     or (
+    #                     name.startswith("sec-cpt")
+    #                     and ("challenge" in name or name == "sec-cpt")
+    #             )
+    #             ):
+    #                 challenge = value
+    #                 break
+    #
+    #     try:
+    #         response_json = response.json()
+    #     except (TypeError, ValueError):
+    #         response_json = None
+    #
+    #     if not challenge and isinstance(response_json, dict):
+    #         for field in (
+    #                 "challenge",
+    #                 "sec_cpt_challenge",
+    #                 "sec-cpt-challenge",
+    #         ):
+    #             value = response_json.get(field)
+    #             if isinstance(value, str) and value.strip():
+    #                 challenge = value.strip()
+    #                 break
+    #
+    #     # 部分站点将整个 JSON/文本作为 challenge payload 返回
+    #     if not challenge:
+    #         challenge = str(getattr(response, "text", "")).strip()
+    #
+    #     if not challenge:
+    #         raise RuntimeError("428 响应中没有 SecCPT challenge")
+    #
+    #     target_url = (
+    #             getattr(response, "url", None)
+    #             or "https://event.thaiticketmajor.com/inc/check_user_signin.php"
+    #     )
+    #
+    #     api_headers = {
+    #         "Content-Type": "application/json",
+    #         "X-API-Key": key,
+    #     }
+    #
+    #     # 2. 提交 MeshPrivacy 任务
+    #     submit_response = requests.post(
+    #         "https://api.meshprivacy.com/v1/tasks/submit",
+    #         headers=api_headers,
+    #         json={
+    #             "service": "sec_cpt",
+    #             "challenge": challenge,
+    #             "url": target_url,
+    #             "user_agent": USER_AGENT,
+    #         },
+    #         timeout=30,
+    #     )
+    #
+    #     if not 200 <= submit_response.status_code < 300:
+    #         raise RuntimeError(
+    #             f"MeshPrivacy 提交失败："
+    #             f"HTTP {submit_response.status_code} "
+    #             f"{submit_response.text[:300]}"
+    #         )
+    #
+    #     submit_result = submit_response.json()
+    #     task_id = submit_result.get("task_id")
+    #
+    #     if not task_id:
+    #         raise RuntimeError(
+    #             f"MeshPrivacy 响应缺少 task_id：{submit_result}"
+    #         )
+    #
+    #     # 3. 轮询任务结果
+    #     deadline = time.monotonic() + 120
+    #
+    #     while True:
+    #         result_response = requests.get(
+    #             f"https://api.meshprivacy.com/v1/tasks/result/{task_id}",
+    #             headers={"X-API-Key": key},
+    #             timeout=30,
+    #         )
+    #
+    #         if not 200 <= result_response.status_code < 300:
+    #             raise RuntimeError(
+    #                 f"MeshPrivacy 查询失败："
+    #                 f"HTTP {result_response.status_code} "
+    #                 f"{result_response.text[:300]}"
+    #             )
+    #
+    #         result = result_response.json()
+    #         status = str(result.get("status", "")).lower()
+    #
+    #         if result.get("cookies") or result.get("sec_cpt_token"):
+    #             break
+    #
+    #         if status in {
+    #             "failed",
+    #             "error",
+    #             "cancelled",
+    #             "canceled",
+    #             "expired",
+    #         }:
+    #             message = (
+    #                     result.get("error")
+    #                     or result.get("message")
+    #                     or status
+    #             )
+    #             raise RuntimeError(
+    #                 f"MeshPrivacy SecCPT 任务失败：{message}"
+    #             )
+    #
+    #         if time.monotonic() >= deadline:
+    #             raise TimeoutError("MeshPrivacy SecCPT 任务超时")
+    #
+    #         time.sleep(1)
+    #
+    #     # 4. 将返回的 cookies 合并进当前会话
+    #     domain = urlsplit(target_url).hostname
+    #     returned_cookies = result.get("cookies") or {}
+    #
+    #     if isinstance(returned_cookies, dict):
+    #         for name, value in returned_cookies.items():
+    #             if value is not None:
+    #                 self.cookies.set(
+    #                     str(name),
+    #                     str(value),
+    #                     domain=domain,
+    #                     path="/",
+    #                 )
+    #
+    #     # 有些结果只返回 token
+    #     token = result.get("sec_cpt_token")
+    #     if token and "sec_cpt" not in returned_cookies:
+    #         self.cookies.set(
+    #             "sec_cpt",
+    #             str(token),
+    #             domain=domain,
+    #             path="/",
+    #         )
+    #
+    #     return result
 
 
     def get_data(self):

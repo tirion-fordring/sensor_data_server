@@ -6,91 +6,164 @@
         {
             "offset": 0,
             "type": "mousemove",
-            "pageX": 289,
-            "pageY": 402,
+            "pageX": 484,
+            "pageY": 313,
             "button": 0,
             "buttons": 0,
-            "isTrusted": true,
-            "detail": 0
+            "isTrusted": false
         },
         {
-            "offset": 12,
+            "offset": 1,
             "type": "mousemove",
-            "pageX": 289,
-            "pageY": 402,
+            "pageX": 484,
+            "pageY": 313,
             "button": 0,
             "buttons": 0,
-            "isTrusted": true,
-            "detail": 0
+            "isTrusted": false
         },
         {
-            "offset": 19,
+            "offset": 1,
             "type": "mousemove",
-            "pageX": 290,
-            "pageY": 402,
+            "pageX": 484,
+            "pageY": 313,
             "button": 0,
             "buttons": 0,
-            "isTrusted": true,
-            "detail": 0
+            "isTrusted": false
+        },
+        {
+            "offset": 6,
+            "type": "mousemove",
+            "pageX": 484,
+            "pageY": 313,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": false
+        },
+        {
+            "offset": 13,
+            "type": "mousemove",
+            "pageX": 484,
+            "pageY": 313,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": false
+        },
+        {
+            "offset": 20,
+            "type": "mousemove",
+            "pageX": 484,
+            "pageY": 313,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": false
         },
         {
             "offset": 26,
             "type": "mousemove",
-            "pageX": 290,
-            "pageY": 402,
+            "pageX": 484,
+            "pageY": 313,
             "button": 0,
             "buttons": 0,
-            "isTrusted": true,
-            "detail": 0
+            "isTrusted": false
+        },
+        {
+            "offset": 33,
+            "type": "mousemove",
+            "pageX": 484,
+            "pageY": 313,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": false
+        },
+        {
+            "offset": 40,
+            "type": "mousemove",
+            "pageX": 484,
+            "pageY": 313,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": false
+        },
+        {
+            "offset": 47,
+            "type": "mousemove",
+            "pageX": 484,
+            "pageY": 313,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": false
+        },
+        {
+            "offset": 54,
+            "type": "mousemove",
+            "pageX": 484,
+            "pageY": 313,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": false
+        },
+        {
+            "offset": 61,
+            "type": "mousemove",
+            "pageX": 484,
+            "pageY": 313,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": false
+        },
+        {
+            "offset": 68,
+            "type": "mousemove",
+            "pageX": 484,
+            "pageY": 313,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": false
+        },
+        {
+            "offset": 75,
+            "type": "mousemove",
+            "pageX": 484,
+            "pageY": 313,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": false
+        },
+        {
+            "offset": 82,
+            "type": "mousemove",
+            "pageX": 484,
+            "pageY": 313,
+            "button": 0,
+            "buttons": 0,
+            "isTrusted": false
         },
         {
             "offset": 89,
             "type": "mousemove",
-            "pageX": 290,
-            "pageY": 402,
+            "pageX": 484,
+            "pageY": 313,
             "button": 0,
             "buttons": 0,
-            "isTrusted": true,
-            "detail": 0
+            "isTrusted": false
         },
         {
-            "offset": 109,
+            "offset": 1443,
             "type": "mousemove",
-            "pageX": 290,
-            "pageY": 402,
+            "pageX": 465,
+            "pageY": 313,
             "button": 0,
             "buttons": 0,
-            "isTrusted": true,
-            "detail": 0
+            "isTrusted": false
         },
         {
-            "offset": 121,
-            "type": "mousemove",
-            "pageX": 291,
-            "pageY": 402,
-            "button": 0,
-            "buttons": 0,
-            "isTrusted": true,
-            "detail": 0
-        },
-        {
-            "offset": 130,
-            "type": "mousemove",
-            "pageX": 291,
-            "pageY": 401,
-            "button": 0,
-            "buttons": 0,
-            "isTrusted": true,
-            "detail": 0
-        },
-        {
-            "offset": 644,
+            "offset": 1443,
             "type": "pointerdown",
-            "pageX": 291,
-            "pageY": 401,
+            "pageX": 465,
+            "pageY": 313,
             "button": 0,
             "buttons": 1,
-            "isTrusted": true,
+            "isTrusted": false,
             "pointerId": 1,
             "pointerType": "mouse",
             "isPrimary": true,
@@ -99,23 +172,22 @@
             "height": 1
         },
         {
-            "offset": 644,
+            "offset": 1443,
             "type": "mousedown",
-            "pageX": 291,
-            "pageY": 401,
+            "pageX": 465,
+            "pageY": 313,
             "button": 0,
             "buttons": 1,
-            "isTrusted": true,
-            "detail": 1
+            "isTrusted": false
         },
         {
-            "offset": 802,
+            "offset": 2165,
             "type": "pointerup",
-            "pageX": 291,
-            "pageY": 401,
+            "pageX": 465,
+            "pageY": 313,
             "button": 0,
             "buttons": 0,
-            "isTrusted": true,
+            "isTrusted": false,
             "pointerId": 1,
             "pointerType": "mouse",
             "isPrimary": true,
@@ -124,23 +196,22 @@
             "height": 1
         },
         {
-            "offset": 802,
+            "offset": 2165,
             "type": "mouseup",
-            "pageX": 291,
-            "pageY": 401,
+            "pageX": 465,
+            "pageY": 313,
             "button": 0,
             "buttons": 0,
-            "isTrusted": true,
-            "detail": 1
+            "isTrusted": false
         },
         {
-            "offset": 802,
+            "offset": 2165,
             "type": "click",
-            "pageX": 291,
-            "pageY": 401,
+            "pageX": 465,
+            "pageY": 313,
             "button": 0,
             "buttons": 0,
-            "isTrusted": true,
+            "isTrusted": false,
             "detail": 1
         }
     ],
@@ -148,82 +219,136 @@
         [
             0,
             "mousemove",
-            289,
-            402
+            484,
+            313
         ],
         [
-            12,
+            1,
             "mousemove",
-            289,
-            402
+            484,
+            313
         ],
         [
-            19,
+            1,
             "mousemove",
-            290,
-            402
+            484,
+            313
+        ],
+        [
+            6,
+            "mousemove",
+            484,
+            313
+        ],
+        [
+            13,
+            "mousemove",
+            484,
+            313
+        ],
+        [
+            20,
+            "mousemove",
+            484,
+            313
         ],
         [
             26,
             "mousemove",
-            290,
-            402
+            484,
+            313
+        ],
+        [
+            33,
+            "mousemove",
+            484,
+            313
+        ],
+        [
+            40,
+            "mousemove",
+            484,
+            313
+        ],
+        [
+            47,
+            "mousemove",
+            484,
+            313
+        ],
+        [
+            54,
+            "mousemove",
+            484,
+            313
+        ],
+        [
+            61,
+            "mousemove",
+            484,
+            313
+        ],
+        [
+            68,
+            "mousemove",
+            484,
+            313
+        ],
+        [
+            75,
+            "mousemove",
+            484,
+            313
+        ],
+        [
+            82,
+            "mousemove",
+            484,
+            313
         ],
         [
             89,
             "mousemove",
-            290,
-            402
+            484,
+            313
         ],
         [
-            109,
+            1443,
             "mousemove",
-            290,
-            402
+            465,
+            313
         ],
         [
-            121,
-            "mousemove",
-            291,
-            402
-        ],
-        [
-            130,
-            "mousemove",
-            291,
-            401
-        ],
-        [
-            644,
+            1443,
             "mousedown",
-            291,
-            401
+            465,
+            313
         ],
         [
-            802,
+            2165,
             "mouseup",
-            291,
-            401
+            465,
+            313
         ],
         [
-            802,
+            2165,
             "click",
-            291,
-            401
+            465,
+            313
         ]
     ],
     "pointerEvents": [
         [
-            644,
+            1443,
             "pointerdown",
-            291,
-            401
+            465,
+            313
         ],
         [
-            802,
+            2165,
             "pointerup",
-            291,
-            401
+            465,
+            313
         ]
     ]
 }
